@@ -609,6 +609,21 @@ class EsmFold2ExperimentalModel(HubPreTrainedModel):
 
         self.post_init()
 
+    def set_mlx_backend(
+        self,
+        enabled: bool = True,
+        *,
+        dtype: str = "float32",
+        max_tokens: int = 512,
+        atom_pooling: bool = False,
+    ) -> None:
+        """Opt into the same optional MPS inference backend as EsmFold2Model."""
+        from esm.models.esmfold2.mlx_backend import configure
+
+        configure(
+            self, enabled, dtype=dtype, max_tokens=max_tokens, atom_pooling=atom_pooling
+        )
+
     def set_kernel_backend(self, backend: str | None) -> None:
         """Select kernel backend (None / "fused" / "fast").
 

@@ -9429,6 +9429,8 @@ packages:
   - dna-features-viewer
   - accelerate
   - triton>=3.6 ; platform_machine == 'x86_64' and sys_platform == 'linux'
+  - mlx>=0.32.3,<0.33 ; platform_machine == 'arm64' and sys_platform == 'darwin' and extra == 'mlx'
+  - torch>=2.15 ; platform_machine == 'arm64' and sys_platform == 'darwin' and extra == 'mlx'
   requires_python: '>=3.12'
 - pypi: direct+https://github.com/evolutionaryscale/wheels/releases/download/opt-core/v0.5.228.0/opt_core-0.5.228.0-py3-none-any.whl
   name: opt-core

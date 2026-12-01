@@ -1334,6 +1334,7 @@ class EsmFold2AtomEncoder(nn.Module):
         # Output aggregation: d_token for structure prediction, d_token//2 for inputs
         out_dim = d_token if structure_prediction else d_token // 2
         self.atom_to_token_linear = nn.Linear(d_atom, out_dim, bias=False)
+        self._mlx_options = None
 
     def forward(
         self,
@@ -1436,7 +1437,7 @@ class EsmFold2AtomEncoder(nn.Module):
             q = result
             intermediates = []
 
-        q_to_a = F.relu(self.atom_to_token_linear(q))
+        q_to_a = self.atom_to_token_linear(q)
         if layer_cache is not None and "atom_to_token_exp" in layer_cache:
             atom_to_token_exp = layer_cache["atom_to_token_exp"]
         else:
@@ -1445,7 +1446,18 @@ class EsmFold2AtomEncoder(nn.Module):
             )
         atom_mask_exp = mask_exp.bool()
         a = None
-        if _atom_fast_serves(self.atom_transformer.blocks[0], q_to_a):
+        if (
+            getattr(self, "_mlx_options", None) is not None
+            and not torch.compiler.is_compiling()
+        ):
+            from esm.models.esmfold2.mlx_backend import try_pool
+
+            a = try_pool(
+                self, q_to_a, atom_to_token_exp, n_tokens, atom_mask_exp, layer_cache
+            )
+        if a is None:
+            q_to_a = F.relu(q_to_a)
+        if a is None and _atom_fast_serves(self.atom_transformer.blocks[0], q_to_a):
             try:
                 a = _fused_segment_mean(
                     q_to_a, atom_to_token_exp, n_tokens, atom_mask_exp
@@ -3839,6 +3851,21 @@ class FoldingTrunk(nn.Module):
                 for _ in range(n_layers)
             ]
         )
+        self._mlx_options = None
+
+    def _apply(self, fn, recurse=True):
+        if getattr(self, "_mlx_options", None) is not None:
+            from esm.models.esmfold2.mlx_backend import clear_cache
+
+            clear_cache(self)
+        return super()._apply(fn, recurse)
+
+    def _load_from_state_dict(self, *args, **kwargs) -> None:
+        if getattr(self, "_mlx_options", None) is not None:
+            from esm.models.esmfold2.mlx_backend import clear_cache
+
+            clear_cache(self)
+        super()._load_from_state_dict(*args, **kwargs)
 
     def set_kernel_backend(self, backend: str | None) -> None:
         for block in self.blocks:
@@ -3870,6 +3897,16 @@ class FoldingTrunk(nn.Module):
 
         Ignored outside a row layout, where the blocks never write the input.
         """
+        if (
+            getattr(self, "_mlx_options", None) is not None
+            and not torch.compiler.is_compiling()
+            and rowpair.current_layout() is None
+        ):
+            from esm.models.esmfold2.mlx_backend import try_trunk
+
+            out = try_trunk(self, pair, pair_attention_mask)
+            if out is not None:
+                return out
         orig_dtype = pair.dtype
         dtype = self.compute_dtype(orig_dtype, pair.is_cuda)
         if dtype != orig_dtype:

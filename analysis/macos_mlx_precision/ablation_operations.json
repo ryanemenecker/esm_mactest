@@ -1,0 +1,612 @@
+{
+  "rows": [
+    {
+      "mode": "mlx_float32",
+      "vs_torch": {
+        "coordinates_finite": true,
+        "aligned_all_atom_rmsd": 0.030666432506337733,
+        "max_abs_plddt_difference": 0.005180656909942627,
+        "abs_ptm_difference": 7.405877113342285e-05,
+        "abs_iptm_difference": 0.0
+      }
+    },
+    {
+      "mode": "original_mixed",
+      "vs_torch": {
+        "coordinates_finite": true,
+        "aligned_all_atom_rmsd": 0.25144677117934366,
+        "max_abs_plddt_difference": 0.019393563270568848,
+        "abs_ptm_difference": 0.001699298620223999,
+        "abs_iptm_difference": 0.0
+      },
+      "vs_float32": {
+        "coordinates_finite": true,
+        "aligned_all_atom_rmsd": 0.27365415415476674,
+        "max_abs_plddt_difference": 0.02371525764465332,
+        "abs_ptm_difference": 0.0017733573913574219,
+        "abs_iptm_difference": 0.0
+      }
+    },
+    {
+      "mode": "small_strict",
+      "policy": {
+        "input_half": true,
+        "contraction_half": true,
+        "emit_half": true,
+        "gate_half": true,
+        "ffn_in_half": true,
+        "ffn_out_half": true,
+        "strict_tail": 0,
+        "main_only": true
+      },
+      "vs_torch": {
+        "coordinates_finite": true,
+        "aligned_all_atom_rmsd": 0.6258989127566168,
+        "max_abs_plddt_difference": 0.01614236831665039,
+        "abs_ptm_difference": 0.003204345703125,
+        "abs_iptm_difference": 0.0
+      },
+      "vs_float32": {
+        "coordinates_finite": true,
+        "aligned_all_atom_rmsd": 0.6449976651694471,
+        "max_abs_plddt_difference": 0.016201019287109375,
+        "abs_ptm_difference": 0.003278404474258423,
+        "abs_iptm_difference": 0.0
+      },
+      "stats": {
+        "folding_trunk": {
+          "trunk_calls": 4,
+          "pool_calls": 0,
+          "fallbacks": 0,
+          "last_fallback": null
+        },
+        "lm_encoder": {
+          "trunk_calls": 4,
+          "pool_calls": 0,
+          "fallbacks": 0,
+          "last_fallback": null
+        },
+        "parcae_coda": {
+          "trunk_calls": 1,
+          "pool_calls": 0,
+          "fallbacks": 0,
+          "last_fallback": null
+        },
+        "confidence_head.folding_trunk": {
+          "trunk_calls": 1,
+          "pool_calls": 0,
+          "fallbacks": 0,
+          "last_fallback": null
+        }
+      },
+      "captured_trunks": [
+        {
+          "call": 0,
+          "rms": 0.0710572674870491,
+          "relative_rms": 0.0005201227613724768,
+          "max_abs": 2.3519287109375,
+          "reference_rms": 136.6163330078125
+        },
+        {
+          "call": 1,
+          "rms": 0.06334902346134186,
+          "relative_rms": 0.0004364259075373411,
+          "max_abs": 2.229248046875,
+          "reference_rms": 145.1541290283203
+        },
+        {
+          "call": 2,
+          "rms": 0.07960672676563263,
+          "relative_rms": 0.0005375838954932988,
+          "max_abs": 3.177734375,
+          "reference_rms": 148.08242797851562
+        },
+        {
+          "call": 3,
+          "rms": 0.0634971335530281,
+          "relative_rms": 0.00042640167521312833,
+          "max_abs": 2.096923828125,
+          "reference_rms": 148.9138946533203
+        }
+      ]
+    },
+    {
+      "mode": "small_tail1_strict",
+      "policy": {
+        "input_half": true,
+        "contraction_half": true,
+        "emit_half": true,
+        "gate_half": true,
+        "ffn_in_half": true,
+        "ffn_out_half": true,
+        "strict_tail": 1,
+        "main_only": true
+      },
+      "vs_torch": {
+        "coordinates_finite": true,
+        "aligned_all_atom_rmsd": 1.165526400283285,
+        "max_abs_plddt_difference": 0.024517476558685303,
+        "abs_ptm_difference": 0.005302488803863525,
+        "abs_iptm_difference": 0.0
+      },
+      "vs_float32": {
+        "coordinates_finite": true,
+        "aligned_all_atom_rmsd": 1.1829552108671282,
+        "max_abs_plddt_difference": 0.024458110332489014,
+        "abs_ptm_difference": 0.005376547574996948,
+        "abs_iptm_difference": 0.0
+      },
+      "stats": {
+        "folding_trunk": {
+          "trunk_calls": 4,
+          "pool_calls": 0,
+          "fallbacks": 0,
+          "last_fallback": null
+        },
+        "lm_encoder": {
+          "trunk_calls": 4,
+          "pool_calls": 0,
+          "fallbacks": 0,
+          "last_fallback": null
+        },
+        "parcae_coda": {
+          "trunk_calls": 1,
+          "pool_calls": 0,
+          "fallbacks": 0,
+          "last_fallback": null
+        },
+        "confidence_head.folding_trunk": {
+          "trunk_calls": 1,
+          "pool_calls": 0,
+          "fallbacks": 0,
+          "last_fallback": null
+        }
+      },
+      "captured_trunks": [
+        {
+          "call": 0,
+          "rms": 0.06303733587265015,
+          "relative_rms": 0.0004614187346305698,
+          "max_abs": 2.32568359375,
+          "reference_rms": 136.6163330078125
+        },
+        {
+          "call": 1,
+          "rms": 0.05383213609457016,
+          "relative_rms": 0.0003708619042299688,
+          "max_abs": 1.8126220703125,
+          "reference_rms": 145.1541290283203
+        },
+        {
+          "call": 2,
+          "rms": 0.07196309417486191,
+          "relative_rms": 0.0004859664768446237,
+          "max_abs": 3.30078125,
+          "reference_rms": 148.08242797851562
+        },
+        {
+          "call": 3,
+          "rms": 0.05319642648100853,
+          "relative_rms": 0.00035722943721339107,
+          "max_abs": 1.6650390625,
+          "reference_rms": 148.9138946533203
+        }
+      ]
+    },
+    {
+      "mode": "ffn_strict",
+      "policy": {
+        "input_half": true,
+        "contraction_half": true,
+        "emit_half": true,
+        "gate_half": true,
+        "ffn_in_half": false,
+        "ffn_out_half": false,
+        "strict_tail": 0,
+        "main_only": true
+      },
+      "vs_torch": {
+        "coordinates_finite": true,
+        "aligned_all_atom_rmsd": 0.649637900441323,
+        "max_abs_plddt_difference": 0.017315775156021118,
+        "abs_ptm_difference": 0.002928018569946289,
+        "abs_iptm_difference": 0.0
+      },
+      "vs_float32": {
+        "coordinates_finite": true,
+        "aligned_all_atom_rmsd": 0.6688736354646914,
+        "max_abs_plddt_difference": 0.017374426126480103,
+        "abs_ptm_difference": 0.003002077341079712,
+        "abs_iptm_difference": 0.0
+      },
+      "stats": {
+        "folding_trunk": {
+          "trunk_calls": 4,
+          "pool_calls": 0,
+          "fallbacks": 0,
+          "last_fallback": null
+        },
+        "lm_encoder": {
+          "trunk_calls": 4,
+          "pool_calls": 0,
+          "fallbacks": 0,
+          "last_fallback": null
+        },
+        "parcae_coda": {
+          "trunk_calls": 1,
+          "pool_calls": 0,
+          "fallbacks": 0,
+          "last_fallback": null
+        },
+        "confidence_head.folding_trunk": {
+          "trunk_calls": 1,
+          "pool_calls": 0,
+          "fallbacks": 0,
+          "last_fallback": null
+        }
+      },
+      "captured_trunks": [
+        {
+          "call": 0,
+          "rms": 0.053410518914461136,
+          "relative_rms": 0.000390952656744048,
+          "max_abs": 1.1104736328125,
+          "reference_rms": 136.6163330078125
+        },
+        {
+          "call": 1,
+          "rms": 0.04405748471617699,
+          "relative_rms": 0.0003035221016034484,
+          "max_abs": 1.4483642578125,
+          "reference_rms": 145.1541290283203
+        },
+        {
+          "call": 2,
+          "rms": 0.05719897523522377,
+          "relative_rms": 0.0003862644371110946,
+          "max_abs": 2.580078125,
+          "reference_rms": 148.08242797851562
+        },
+        {
+          "call": 3,
+          "rms": 0.0405791774392128,
+          "relative_rms": 0.00027250093990005553,
+          "max_abs": 1.125244140625,
+          "reference_rms": 148.9138946533203
+        }
+      ]
+    },
+    {
+      "mode": "triangles_strict",
+      "policy": {
+        "input_half": false,
+        "contraction_half": false,
+        "emit_half": false,
+        "gate_half": false,
+        "ffn_in_half": true,
+        "ffn_out_half": true,
+        "strict_tail": 0,
+        "main_only": true
+      },
+      "vs_torch": {
+        "coordinates_finite": true,
+        "aligned_all_atom_rmsd": 0.23936293074743162,
+        "max_abs_plddt_difference": 0.019119203090667725,
+        "abs_ptm_difference": 0.001458197832107544,
+        "abs_iptm_difference": 0.0
+      },
+      "vs_float32": {
+        "coordinates_finite": true,
+        "aligned_all_atom_rmsd": 0.26221514817003444,
+        "max_abs_plddt_difference": 0.023440897464752197,
+        "abs_ptm_difference": 0.0015322566032409668,
+        "abs_iptm_difference": 0.0
+      },
+      "stats": {
+        "folding_trunk": {
+          "trunk_calls": 4,
+          "pool_calls": 0,
+          "fallbacks": 0,
+          "last_fallback": null
+        },
+        "lm_encoder": {
+          "trunk_calls": 4,
+          "pool_calls": 0,
+          "fallbacks": 0,
+          "last_fallback": null
+        },
+        "parcae_coda": {
+          "trunk_calls": 1,
+          "pool_calls": 0,
+          "fallbacks": 0,
+          "last_fallback": null
+        },
+        "confidence_head.folding_trunk": {
+          "trunk_calls": 1,
+          "pool_calls": 0,
+          "fallbacks": 0,
+          "last_fallback": null
+        }
+      },
+      "captured_trunks": [
+        {
+          "call": 0,
+          "rms": 0.0455414280295372,
+          "relative_rms": 0.0003333527420181781,
+          "max_abs": 1.88916015625,
+          "reference_rms": 136.6163330078125
+        },
+        {
+          "call": 1,
+          "rms": 0.043440770357847214,
+          "relative_rms": 0.0002992734080180526,
+          "max_abs": 1.41259765625,
+          "reference_rms": 145.1541290283203
+        },
+        {
+          "call": 2,
+          "rms": 0.04555133730173111,
+          "relative_rms": 0.00030760798836126924,
+          "max_abs": 1.792724609375,
+          "reference_rms": 148.08242797851562
+        },
+        {
+          "call": 3,
+          "rms": 0.04444415494799614,
+          "relative_rms": 0.00029845538665540516,
+          "max_abs": 1.787841796875,
+          "reference_rms": 148.9138946533203
+        }
+      ]
+    },
+    {
+      "mode": "outputs_strict",
+      "policy": {
+        "input_half": true,
+        "contraction_half": true,
+        "emit_half": false,
+        "gate_half": false,
+        "ffn_in_half": true,
+        "ffn_out_half": false,
+        "strict_tail": 0,
+        "main_only": true
+      },
+      "vs_torch": {
+        "coordinates_finite": true,
+        "aligned_all_atom_rmsd": 0.09164095265488277,
+        "max_abs_plddt_difference": 0.02105003595352173,
+        "abs_ptm_difference": 0.0006510019302368164,
+        "abs_iptm_difference": 0.0
+      },
+      "vs_float32": {
+        "coordinates_finite": true,
+        "aligned_all_atom_rmsd": 0.11480032094897531,
+        "max_abs_plddt_difference": 0.020924657583236694,
+        "abs_ptm_difference": 0.0007250607013702393,
+        "abs_iptm_difference": 0.0
+      },
+      "stats": {
+        "folding_trunk": {
+          "trunk_calls": 4,
+          "pool_calls": 0,
+          "fallbacks": 0,
+          "last_fallback": null
+        },
+        "lm_encoder": {
+          "trunk_calls": 4,
+          "pool_calls": 0,
+          "fallbacks": 0,
+          "last_fallback": null
+        },
+        "parcae_coda": {
+          "trunk_calls": 1,
+          "pool_calls": 0,
+          "fallbacks": 0,
+          "last_fallback": null
+        },
+        "confidence_head.folding_trunk": {
+          "trunk_calls": 1,
+          "pool_calls": 0,
+          "fallbacks": 0,
+          "last_fallback": null
+        }
+      },
+      "captured_trunks": [
+        {
+          "call": 0,
+          "rms": 0.0553603321313858,
+          "relative_rms": 0.0004052248550578952,
+          "max_abs": 2.0867919921875,
+          "reference_rms": 136.6163330078125
+        },
+        {
+          "call": 1,
+          "rms": 0.047581903636455536,
+          "relative_rms": 0.00032780261244624853,
+          "max_abs": 1.46923828125,
+          "reference_rms": 145.1541290283203
+        },
+        {
+          "call": 2,
+          "rms": 0.057384006679058075,
+          "relative_rms": 0.00038751395186409354,
+          "max_abs": 1.7012939453125,
+          "reference_rms": 148.08242797851562
+        },
+        {
+          "call": 3,
+          "rms": 0.05190623924136162,
+          "relative_rms": 0.0003485654597170651,
+          "max_abs": 2.04296875,
+          "reference_rms": 148.9138946533203
+        }
+      ]
+    },
+    {
+      "mode": "inputs_strict",
+      "policy": {
+        "input_half": false,
+        "contraction_half": true,
+        "emit_half": true,
+        "gate_half": true,
+        "ffn_in_half": false,
+        "ffn_out_half": true,
+        "strict_tail": 0,
+        "main_only": true
+      },
+      "vs_torch": {
+        "coordinates_finite": true,
+        "aligned_all_atom_rmsd": 0.1872483479996685,
+        "max_abs_plddt_difference": 0.01935410499572754,
+        "abs_ptm_difference": 0.0013621747493743896,
+        "abs_iptm_difference": 0.0
+      },
+      "vs_float32": {
+        "coordinates_finite": true,
+        "aligned_all_atom_rmsd": 0.20933022668215032,
+        "max_abs_plddt_difference": 0.02367579936981201,
+        "abs_ptm_difference": 0.0014362335205078125,
+        "abs_iptm_difference": 0.0
+      },
+      "stats": {
+        "folding_trunk": {
+          "trunk_calls": 4,
+          "pool_calls": 0,
+          "fallbacks": 0,
+          "last_fallback": null
+        },
+        "lm_encoder": {
+          "trunk_calls": 4,
+          "pool_calls": 0,
+          "fallbacks": 0,
+          "last_fallback": null
+        },
+        "parcae_coda": {
+          "trunk_calls": 1,
+          "pool_calls": 0,
+          "fallbacks": 0,
+          "last_fallback": null
+        },
+        "confidence_head.folding_trunk": {
+          "trunk_calls": 1,
+          "pool_calls": 0,
+          "fallbacks": 0,
+          "last_fallback": null
+        }
+      },
+      "captured_trunks": [
+        {
+          "call": 0,
+          "rms": 0.05631483718752861,
+          "relative_rms": 0.00041221160790883005,
+          "max_abs": 2.8189697265625,
+          "reference_rms": 136.6163330078125
+        },
+        {
+          "call": 1,
+          "rms": 0.04472105950117111,
+          "relative_rms": 0.0003080936148762703,
+          "max_abs": 1.486083984375,
+          "reference_rms": 145.1541290283203
+        },
+        {
+          "call": 2,
+          "rms": 0.04447121173143387,
+          "relative_rms": 0.00030031389906071126,
+          "max_abs": 1.396240234375,
+          "reference_rms": 148.08242797851562
+        },
+        {
+          "call": 3,
+          "rms": 0.042989980429410934,
+          "relative_rms": 0.0002886901784222573,
+          "max_abs": 1.63427734375,
+          "reference_rms": 148.9138946533203
+        }
+      ]
+    },
+    {
+      "mode": "contractions_strict",
+      "policy": {
+        "input_half": true,
+        "contraction_half": false,
+        "emit_half": true,
+        "gate_half": true,
+        "ffn_in_half": true,
+        "ffn_out_half": true,
+        "strict_tail": 0,
+        "main_only": true
+      },
+      "vs_torch": {
+        "coordinates_finite": true,
+        "aligned_all_atom_rmsd": 0.6834965882146972,
+        "max_abs_plddt_difference": 0.017071247100830078,
+        "abs_ptm_difference": 0.003457695245742798,
+        "abs_iptm_difference": 0.0
+      },
+      "vs_float32": {
+        "coordinates_finite": true,
+        "aligned_all_atom_rmsd": 0.7015274332319577,
+        "max_abs_plddt_difference": 0.017129898071289062,
+        "abs_ptm_difference": 0.0035317540168762207,
+        "abs_iptm_difference": 0.0
+      },
+      "stats": {
+        "folding_trunk": {
+          "trunk_calls": 4,
+          "pool_calls": 0,
+          "fallbacks": 0,
+          "last_fallback": null
+        },
+        "lm_encoder": {
+          "trunk_calls": 4,
+          "pool_calls": 0,
+          "fallbacks": 0,
+          "last_fallback": null
+        },
+        "parcae_coda": {
+          "trunk_calls": 1,
+          "pool_calls": 0,
+          "fallbacks": 0,
+          "last_fallback": null
+        },
+        "confidence_head.folding_trunk": {
+          "trunk_calls": 1,
+          "pool_calls": 0,
+          "fallbacks": 0,
+          "last_fallback": null
+        }
+      },
+      "captured_trunks": [
+        {
+          "call": 0,
+          "rms": 0.07781299203634262,
+          "relative_rms": 0.000569573137909174,
+          "max_abs": 4.831298828125,
+          "reference_rms": 136.6163330078125
+        },
+        {
+          "call": 1,
+          "rms": 0.05786966532468796,
+          "relative_rms": 0.0003986773663200438,
+          "max_abs": 1.8232421875,
+          "reference_rms": 145.1541290283203
+        },
+        {
+          "call": 2,
+          "rms": 0.058135367929935455,
+          "relative_rms": 0.00039258788456209004,
+          "max_abs": 2.1337890625,
+          "reference_rms": 148.08242797851562
+        },
+        {
+          "call": 3,
+          "rms": 0.05865124985575676,
+          "relative_rms": 0.00039386015851050615,
+          "max_abs": 2.016845703125,
+          "reference_rms": 148.9138946533203
+        }
+      ]
+    }
+  ]
+}

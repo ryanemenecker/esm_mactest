@@ -1,0 +1,84 @@
+{
+  "environment": {
+    "python": "3.12.16 (main, Oct 26 2026, 11:31:43) [Clang 21.1.8 ]",
+    "macos": "26.6.2",
+    "torch": "2.15.0",
+    "torch_git": "d0f2af8b66b20da4baa50644c0cd3f887a2eae2e",
+    "torch_file": "/Users/ryanemenecker/miniconda3/envs/esm/lib/python3.12/site-packages/torch/__init__.py",
+    "PYTORCH_MPS_FAST_MATH": "0",
+    "PYTORCH_MPS_PREFER_METAL": "unset",
+    "PYTORCH_ENABLE_MPS_FALLBACK": "unset"
+  },
+  "settings": {
+    "checkpoint": "/Users/ryanemenecker/.cache/huggingface/hub/models--biohub--ESMFold2/snapshots/8fc3ff471022fdce52c77030685eb775de0c00a3",
+    "esmc_checkpoint": "/Users/ryanemenecker/.cache/huggingface/hub/models--biohub--ESMC-6B/snapshots/45b0fa5d7fb06faefbd5e3b89bdcef35d564e79a",
+    "ccd_cache": "/Users/ryanemenecker/.cache/huggingface/hub/models--biohub--ESMFold2/snapshots/8fc3ff471022fdce52c77030685eb775de0c00a3",
+    "output": "/tmp/esm_torch215_repeat.json",
+    "snapshot_dir": "/tmp/esm_torch215_repeat_snapshots",
+    "reference_dir": "/tmp/esm_torch215_snapshots",
+    "cases": [
+      "gfp"
+    ],
+    "seeds": [
+      0,
+      1,
+      3,
+      6
+    ],
+    "repeats": 3,
+    "profile": false,
+    "captured_trunks": null
+  },
+  "precision": "native PyTorch float32, MLX disabled, 3 requested loops, 20 steps, 1 sample, lm_dropout=0",
+  "rows": [
+    {
+      "case": "gfp",
+      "length": 238,
+      "median_s": 7.911875917110592,
+      "times_s": [
+        7.814475750084966,
+        7.911875917110592,
+        7.935060542076826
+      ],
+      "timing_spread_ratio": 1.015430950949019,
+      "timing_stable": true,
+      "coordinates_finite": true,
+      "comparisons": [
+        {
+          "seed": 0,
+          "coordinates_finite": true,
+          "aligned_all_atom_rmsd": 0.005117830821208661,
+          "max_abs_plddt_difference": 0.0016735494136810303,
+          "abs_ptm_difference": 3.2901763916015625e-05,
+          "abs_iptm_difference": 0.0
+        },
+        {
+          "seed": 1,
+          "coordinates_finite": true,
+          "aligned_all_atom_rmsd": 0.013302700246197842,
+          "max_abs_plddt_difference": 0.001631230115890503,
+          "abs_ptm_difference": 4.506111145019531e-05,
+          "abs_iptm_difference": 0.0
+        },
+        {
+          "seed": 3,
+          "coordinates_finite": true,
+          "aligned_all_atom_rmsd": 0.018659645706964496,
+          "max_abs_plddt_difference": 0.014033734798431396,
+          "abs_ptm_difference": 8.553266525268555e-06,
+          "abs_iptm_difference": 0.0
+        },
+        {
+          "seed": 6,
+          "coordinates_finite": true,
+          "aligned_all_atom_rmsd": 0.20328398264193148,
+          "max_abs_plddt_difference": 0.02120882272720337,
+          "abs_ptm_difference": 1.3142824172973633e-05,
+          "abs_iptm_difference": 0.0
+        }
+      ],
+      "agreement_passed": false
+    }
+  ],
+  "agreement_passed": false
+}

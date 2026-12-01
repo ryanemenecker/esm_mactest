@@ -1,0 +1,549 @@
+{
+  "environment": {
+    "macos": "26.6.2",
+    "torch": "2.15.0",
+    "mlx": "0.32.3",
+    "MLX_ENABLE_TF32": "0"
+  },
+  "settings": {
+    "checkpoint": "/Users/ryanemenecker/.cache/huggingface/hub/models--biohub--ESMFold2/snapshots/8fc3ff471022fdce52c77030685eb775de0c00a3",
+    "esmc_checkpoint": "/Users/ryanemenecker/.cache/huggingface/hub/models--biohub--ESMC-6B/snapshots/45b0fa5d7fb06faefbd5e3b89bdcef35d564e79a",
+    "ccd_cache": "/Users/ryanemenecker/.cache/huggingface/hub/models--biohub--ESMFold2/snapshots/8fc3ff471022fdce52c77030685eb775de0c00a3",
+    "output": "/tmp/esm_mlx_impl_final.json",
+    "cases": [
+      "ubiquitin",
+      "gfp",
+      "heterodimer"
+    ],
+    "loops": 3,
+    "steps": 20,
+    "repeats": 3,
+    "seeds": [
+      0,
+      1
+    ],
+    "dtype": "float32",
+    "max_rmsd": 0.1,
+    "max_score_delta": 0.02,
+    "profile": true
+  },
+  "rows": [
+    {
+      "case": "ubiquitin",
+      "length": 76,
+      "mode": "torch",
+      "median_s": 1.0698933340609074,
+      "times_s": [
+        1.0698933340609074,
+        1.081807583104819,
+        1.0444890419021249
+      ],
+      "comparisons": [
+        {
+          "seed": 0,
+          "coordinates_finite": true,
+          "aligned_all_atom_rmsd": 3.97424957032796e-15,
+          "max_abs_plddt_difference": 0.0,
+          "abs_ptm_difference": 0.0,
+          "abs_iptm_difference": 0.0
+        },
+        {
+          "seed": 1,
+          "coordinates_finite": true,
+          "aligned_all_atom_rmsd": 9.239930541375319e-15,
+          "max_abs_plddt_difference": 0.0,
+          "abs_ptm_difference": 0.0,
+          "abs_iptm_difference": 0.0
+        }
+      ],
+      "backend_stats": {},
+      "agreement_passed": true,
+      "timing_spread_ratio": 1.0357289925557602,
+      "timing_stable": true
+    },
+    {
+      "case": "ubiquitin",
+      "length": 76,
+      "mode": "mlx_trunk",
+      "median_s": 0.8422352918423712,
+      "times_s": [
+        0.8266272498294711,
+        0.8901462918147445,
+        0.8422352918423712
+      ],
+      "comparisons": [
+        {
+          "seed": 0,
+          "coordinates_finite": true,
+          "aligned_all_atom_rmsd": 0.003173454456627703,
+          "max_abs_plddt_difference": 2.384185791015625e-07,
+          "abs_ptm_difference": 0.0,
+          "abs_iptm_difference": 0.0
+        },
+        {
+          "seed": 1,
+          "coordinates_finite": true,
+          "aligned_all_atom_rmsd": 0.0019485608109284318,
+          "max_abs_plddt_difference": 0.00015288591384887695,
+          "abs_ptm_difference": 5.829334259033203e-05,
+          "abs_iptm_difference": 0.0
+        }
+      ],
+      "backend_stats": {
+        "folding_trunk": {
+          "trunk_calls": 20,
+          "pool_calls": 0,
+          "fallbacks": 0,
+          "last_fallback": null
+        },
+        "lm_encoder": {
+          "trunk_calls": 20,
+          "pool_calls": 0,
+          "fallbacks": 0,
+          "last_fallback": null
+        },
+        "parcae_coda": {
+          "trunk_calls": 5,
+          "pool_calls": 0,
+          "fallbacks": 0,
+          "last_fallback": null
+        },
+        "confidence_head.folding_trunk": {
+          "trunk_calls": 5,
+          "pool_calls": 0,
+          "fallbacks": 0,
+          "last_fallback": null
+        }
+      },
+      "agreement_passed": true,
+      "stage_profile_s": {
+        "inputs_embedder": 0.07321899989619851,
+        "esmc": 0.5607468751259148,
+        "language_model": 0.0021902089938521385,
+        "lm_encoder": 0.27787775034084916,
+        "folding_trunk": 2.384496458340436,
+        "parcae_coda": 0.03173374990001321,
+        "diffusion": 0.9478779998607934,
+        "confidence_head": 0.10909695783630013,
+        "other": 0.4767243745736778
+      },
+      "timing_spread_ratio": 1.0768412147051492,
+      "timing_stable": true
+    },
+    {
+      "case": "ubiquitin",
+      "length": 76,
+      "mode": "mlx_trunk_pool",
+      "median_s": 0.8574133329093456,
+      "times_s": [
+        0.8574133329093456,
+        0.8198274173773825,
+        4.364327542018145
+      ],
+      "comparisons": [
+        {
+          "seed": 0,
+          "coordinates_finite": true,
+          "aligned_all_atom_rmsd": 0.004003479677563981,
+          "max_abs_plddt_difference": 0.005254864692687988,
+          "abs_ptm_difference": 2.473592758178711e-05,
+          "abs_iptm_difference": 0.0
+        },
+        {
+          "seed": 1,
+          "coordinates_finite": true,
+          "aligned_all_atom_rmsd": 0.0015924740910714492,
+          "max_abs_plddt_difference": 0.00015282630920410156,
+          "abs_ptm_difference": 5.829334259033203e-05,
+          "abs_iptm_difference": 0.0
+        }
+      ],
+      "backend_stats": {
+        "inputs_embedder.atom_attention_encoder": {
+          "trunk_calls": 0,
+          "pool_calls": 5,
+          "fallbacks": 0,
+          "last_fallback": null
+        },
+        "folding_trunk": {
+          "trunk_calls": 20,
+          "pool_calls": 0,
+          "fallbacks": 0,
+          "last_fallback": null
+        },
+        "lm_encoder": {
+          "trunk_calls": 20,
+          "pool_calls": 0,
+          "fallbacks": 0,
+          "last_fallback": null
+        },
+        "parcae_coda": {
+          "trunk_calls": 5,
+          "pool_calls": 0,
+          "fallbacks": 0,
+          "last_fallback": null
+        },
+        "structure_head.diffusion_module.atom_encoder": {
+          "trunk_calls": 0,
+          "pool_calls": 70,
+          "fallbacks": 0,
+          "last_fallback": null
+        },
+        "confidence_head.folding_trunk": {
+          "trunk_calls": 5,
+          "pool_calls": 0,
+          "fallbacks": 0,
+          "last_fallback": null
+        }
+      },
+      "agreement_passed": true,
+      "timing_spread_ratio": 5.323471073923795,
+      "timing_stable": false
+    },
+    {
+      "case": "gfp",
+      "length": 238,
+      "mode": "torch",
+      "median_s": 20.0488859587349,
+      "times_s": [
+        24.57179974997416,
+        20.0488859587349,
+        8.958993957843632
+      ],
+      "comparisons": [
+        {
+          "seed": 0,
+          "coordinates_finite": true,
+          "aligned_all_atom_rmsd": 5.8840052748574986e-15,
+          "max_abs_plddt_difference": 0.0,
+          "abs_ptm_difference": 0.0,
+          "abs_iptm_difference": 0.0
+        },
+        {
+          "seed": 1,
+          "coordinates_finite": true,
+          "aligned_all_atom_rmsd": 9.624866200752839e-15,
+          "max_abs_plddt_difference": 0.0,
+          "abs_ptm_difference": 0.0,
+          "abs_iptm_difference": 0.0
+        }
+      ],
+      "backend_stats": {},
+      "agreement_passed": true,
+      "timing_spread_ratio": 2.7426963189836133,
+      "timing_stable": false
+    },
+    {
+      "case": "gfp",
+      "length": 238,
+      "mode": "mlx_trunk",
+      "median_s": 6.208471707999706,
+      "times_s": [
+        6.155606375075877,
+        6.361989500001073,
+        6.208471707999706
+      ],
+      "comparisons": [
+        {
+          "seed": 0,
+          "coordinates_finite": true,
+          "aligned_all_atom_rmsd": 0.005977869230799534,
+          "max_abs_plddt_difference": 0.001689910888671875,
+          "abs_ptm_difference": 0.00010347366333007812,
+          "abs_iptm_difference": 0.0
+        },
+        {
+          "seed": 1,
+          "coordinates_finite": true,
+          "aligned_all_atom_rmsd": 0.01596856511603079,
+          "max_abs_plddt_difference": 0.003652036190032959,
+          "abs_ptm_difference": 4.1097402572631836e-05,
+          "abs_iptm_difference": 0.0
+        }
+      ],
+      "backend_stats": {
+        "folding_trunk": {
+          "trunk_calls": 20,
+          "pool_calls": 0,
+          "fallbacks": 0,
+          "last_fallback": null
+        },
+        "lm_encoder": {
+          "trunk_calls": 20,
+          "pool_calls": 0,
+          "fallbacks": 0,
+          "last_fallback": null
+        },
+        "parcae_coda": {
+          "trunk_calls": 5,
+          "pool_calls": 0,
+          "fallbacks": 0,
+          "last_fallback": null
+        },
+        "confidence_head.folding_trunk": {
+          "trunk_calls": 5,
+          "pool_calls": 0,
+          "fallbacks": 0,
+          "last_fallback": null
+        }
+      },
+      "agreement_passed": true,
+      "stage_profile_s": {
+        "inputs_embedder": 0.006221250165253878,
+        "esmc": 0.28079420793801546,
+        "language_model": 0.008115499746054411,
+        "lm_encoder": 0.34596079168841243,
+        "folding_trunk": 4.130977957975119,
+        "parcae_coda": 0.044530415907502174,
+        "diffusion": 0.4198850831016898,
+        "confidence_head": 0.1182675831951201,
+        "other": 0.7903612935915589
+      },
+      "timing_spread_ratio": 1.0335276676820733,
+      "timing_stable": true
+    },
+    {
+      "case": "gfp",
+      "length": 238,
+      "mode": "mlx_trunk_pool",
+      "median_s": 6.460099833086133,
+      "times_s": [
+        6.349007708020508,
+        6.755595957860351,
+        6.460099833086133
+      ],
+      "comparisons": [
+        {
+          "seed": 0,
+          "coordinates_finite": true,
+          "aligned_all_atom_rmsd": 0.005548293760066024,
+          "max_abs_plddt_difference": 0.0024853646755218506,
+          "abs_ptm_difference": 8.788704872131348e-05,
+          "abs_iptm_difference": 0.0
+        },
+        {
+          "seed": 1,
+          "coordinates_finite": true,
+          "aligned_all_atom_rmsd": 0.01701007059326427,
+          "max_abs_plddt_difference": 0.0037114322185516357,
+          "abs_ptm_difference": 8.684396743774414e-05,
+          "abs_iptm_difference": 0.0
+        }
+      ],
+      "backend_stats": {
+        "inputs_embedder.atom_attention_encoder": {
+          "trunk_calls": 0,
+          "pool_calls": 5,
+          "fallbacks": 0,
+          "last_fallback": null
+        },
+        "folding_trunk": {
+          "trunk_calls": 20,
+          "pool_calls": 0,
+          "fallbacks": 0,
+          "last_fallback": null
+        },
+        "lm_encoder": {
+          "trunk_calls": 20,
+          "pool_calls": 0,
+          "fallbacks": 0,
+          "last_fallback": null
+        },
+        "parcae_coda": {
+          "trunk_calls": 5,
+          "pool_calls": 0,
+          "fallbacks": 0,
+          "last_fallback": null
+        },
+        "structure_head.diffusion_module.atom_encoder": {
+          "trunk_calls": 0,
+          "pool_calls": 70,
+          "fallbacks": 0,
+          "last_fallback": null
+        },
+        "confidence_head.folding_trunk": {
+          "trunk_calls": 5,
+          "pool_calls": 0,
+          "fallbacks": 0,
+          "last_fallback": null
+        }
+      },
+      "agreement_passed": true,
+      "timing_spread_ratio": 1.0640396528935083,
+      "timing_stable": true
+    },
+    {
+      "case": "heterodimer",
+      "length": 136,
+      "mode": "torch",
+      "median_s": 2.822165499906987,
+      "times_s": [
+        2.8359068748541176,
+        2.822165499906987,
+        2.819697250146419
+      ],
+      "comparisons": [
+        {
+          "seed": 0,
+          "coordinates_finite": true,
+          "aligned_all_atom_rmsd": 3.1167696370570215e-15,
+          "max_abs_plddt_difference": 0.0,
+          "abs_ptm_difference": 0.0,
+          "abs_iptm_difference": 0.0
+        },
+        {
+          "seed": 1,
+          "coordinates_finite": true,
+          "aligned_all_atom_rmsd": 4.571505279551082e-15,
+          "max_abs_plddt_difference": 0.0,
+          "abs_ptm_difference": 0.0,
+          "abs_iptm_difference": 0.0
+        }
+      ],
+      "backend_stats": {},
+      "agreement_passed": true,
+      "timing_spread_ratio": 1.0057487110386965,
+      "timing_stable": true
+    },
+    {
+      "case": "heterodimer",
+      "length": 136,
+      "mode": "mlx_trunk",
+      "median_s": 2.238466207869351,
+      "times_s": [
+        2.238466207869351,
+        2.1804616251029074,
+        2.4270814158953726
+      ],
+      "comparisons": [
+        {
+          "seed": 0,
+          "coordinates_finite": true,
+          "aligned_all_atom_rmsd": 0.003954567152483538,
+          "max_abs_plddt_difference": 0.0011380910873413086,
+          "abs_ptm_difference": 1.9490718841552734e-05,
+          "abs_iptm_difference": 1.3753771781921387e-05
+        },
+        {
+          "seed": 1,
+          "coordinates_finite": true,
+          "aligned_all_atom_rmsd": 0.03265139721157189,
+          "max_abs_plddt_difference": 0.0006439089775085449,
+          "abs_ptm_difference": 1.1324882507324219e-05,
+          "abs_iptm_difference": 3.349781036376953e-05
+        }
+      ],
+      "backend_stats": {
+        "folding_trunk": {
+          "trunk_calls": 20,
+          "pool_calls": 0,
+          "fallbacks": 0,
+          "last_fallback": null
+        },
+        "lm_encoder": {
+          "trunk_calls": 20,
+          "pool_calls": 0,
+          "fallbacks": 0,
+          "last_fallback": null
+        },
+        "parcae_coda": {
+          "trunk_calls": 5,
+          "pool_calls": 0,
+          "fallbacks": 0,
+          "last_fallback": null
+        },
+        "confidence_head.folding_trunk": {
+          "trunk_calls": 5,
+          "pool_calls": 0,
+          "fallbacks": 0,
+          "last_fallback": null
+        }
+      },
+      "agreement_passed": true,
+      "stage_profile_s": {
+        "inputs_embedder": 0.004353458061814308,
+        "esmc": 0.20423937495797873,
+        "language_model": 0.003244082909077406,
+        "lm_encoder": 0.11093279113993049,
+        "folding_trunk": 1.2999047068879008,
+        "parcae_coda": 0.015106916893273592,
+        "diffusion": 0.27484187483787537,
+        "confidence_head": 0.05239100009202957,
+        "other": 0.2542950860224664
+      },
+      "timing_spread_ratio": 1.113104394020613,
+      "timing_stable": true
+    },
+    {
+      "case": "heterodimer",
+      "length": 136,
+      "mode": "mlx_trunk_pool",
+      "median_s": 2.6545038749463856,
+      "times_s": [
+        2.2263170829974115,
+        2.8752478337846696,
+        2.6545038749463856
+      ],
+      "comparisons": [
+        {
+          "seed": 0,
+          "coordinates_finite": true,
+          "aligned_all_atom_rmsd": 0.004659142501618894,
+          "max_abs_plddt_difference": 0.008188366889953613,
+          "abs_ptm_difference": 2.7298927307128906e-05,
+          "abs_iptm_difference": 2.893805503845215e-05
+        },
+        {
+          "seed": 1,
+          "coordinates_finite": true,
+          "aligned_all_atom_rmsd": 0.013555988922363886,
+          "max_abs_plddt_difference": 0.01554831862449646,
+          "abs_ptm_difference": 4.351139068603516e-06,
+          "abs_iptm_difference": 5.3651630878448486e-05
+        }
+      ],
+      "backend_stats": {
+        "inputs_embedder.atom_attention_encoder": {
+          "trunk_calls": 0,
+          "pool_calls": 5,
+          "fallbacks": 0,
+          "last_fallback": null
+        },
+        "folding_trunk": {
+          "trunk_calls": 20,
+          "pool_calls": 0,
+          "fallbacks": 0,
+          "last_fallback": null
+        },
+        "lm_encoder": {
+          "trunk_calls": 20,
+          "pool_calls": 0,
+          "fallbacks": 0,
+          "last_fallback": null
+        },
+        "parcae_coda": {
+          "trunk_calls": 5,
+          "pool_calls": 0,
+          "fallbacks": 0,
+          "last_fallback": null
+        },
+        "structure_head.diffusion_module.atom_encoder": {
+          "trunk_calls": 0,
+          "pool_calls": 70,
+          "fallbacks": 0,
+          "last_fallback": null
+        },
+        "confidence_head.folding_trunk": {
+          "trunk_calls": 5,
+          "pool_calls": 0,
+          "fallbacks": 0,
+          "last_fallback": null
+        }
+      },
+      "agreement_passed": true,
+      "timing_spread_ratio": 1.2914817281613666,
+      "timing_stable": false
+    }
+  ],
+  "agreement_passed": true
+}

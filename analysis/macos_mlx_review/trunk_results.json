@@ -1,0 +1,275 @@
+[
+  {
+    "length": 76,
+    "variant": "torch_chunk64",
+    "median_s": 0.1210832498036325,
+    "times_s": [
+      0.12010758323594928,
+      0.12125608418136835,
+      0.1210832498036325
+    ],
+    "finite": true,
+    "rms_vs_reference": 0.0,
+    "relative_rms_vs_reference": 0.0
+  },
+  {
+    "length": 76,
+    "variant": "torch_unchunked",
+    "median_s": 0.11732983263209462,
+    "times_s": [
+      0.11732983263209462,
+      0.11789083341136575,
+      0.1169125409796834
+    ],
+    "finite": true,
+    "rms_vs_reference": 0.0,
+    "relative_rms_vs_reference": 0.0
+  },
+  {
+    "length": 76,
+    "variant": "torch_split_weights",
+    "median_s": 0.1174437920562923,
+    "times_s": [
+      0.1174437920562923,
+      0.1179681671783328,
+      0.11708974977955222
+    ],
+    "finite": true,
+    "rms_vs_reference": 0.0,
+    "relative_rms_vs_reference": 0.0
+  },
+  {
+    "length": 76,
+    "variant": "torch_contiguous_splits",
+    "median_s": 0.13112650020048022,
+    "times_s": [
+      0.13122049998492002,
+      0.1309108752757311,
+      0.13112650020048022
+    ],
+    "finite": true,
+    "rms_vs_reference": 0.0,
+    "relative_rms_vs_reference": 0.0
+  },
+  {
+    "length": 76,
+    "variant": "mlx_fp32",
+    "median_s": 0.05000283429399133,
+    "times_s": [
+      0.05075029097497463,
+      0.05000283429399133,
+      0.04982700012624264
+    ],
+    "finite": true,
+    "rms_vs_reference": 0.9268590807914734,
+    "relative_rms_vs_reference": 0.007470452692359686
+  },
+  {
+    "length": 76,
+    "variant": "mlx_fp16",
+    "median_s": 0.03089712467044592,
+    "times_s": [
+      0.030886624939739704,
+      0.03089712467044592,
+      0.03104437468573451
+    ],
+    "finite": true,
+    "rms_vs_reference": 0.8719463348388672,
+    "relative_rms_vs_reference": 0.0070278579369187355
+  },
+  {
+    "length": 76,
+    "variant": "mlx_fp16_metal",
+    "median_s": 0.029277625028043985,
+    "times_s": [
+      0.029277625028043985,
+      0.029885500203818083,
+      0.029026207979768515
+    ],
+    "finite": true,
+    "rms_vs_reference": 0.7152726054191589,
+    "relative_rms_vs_reference": 0.005765073001384735
+  },
+  {
+    "length": 146,
+    "variant": "torch_chunk64",
+    "median_s": 0.4664407093077898,
+    "times_s": [
+      0.47111137490719557,
+      0.46522574964910746,
+      0.4664407093077898
+    ],
+    "finite": true,
+    "rms_vs_reference": 0.0,
+    "relative_rms_vs_reference": 0.0
+  },
+  {
+    "length": 146,
+    "variant": "torch_unchunked",
+    "median_s": 0.4415226667188108,
+    "times_s": [
+      0.4384036660194397,
+      0.4429612080566585,
+      0.4415226667188108
+    ],
+    "finite": true,
+    "rms_vs_reference": 0.0,
+    "relative_rms_vs_reference": 0.0
+  },
+  {
+    "length": 146,
+    "variant": "torch_split_weights",
+    "median_s": 0.437584666069597,
+    "times_s": [
+      0.43699854193255305,
+      0.437584666069597,
+      0.43901158310472965
+    ],
+    "finite": true,
+    "rms_vs_reference": 0.0,
+    "relative_rms_vs_reference": 0.0
+  },
+  {
+    "length": 146,
+    "variant": "torch_contiguous_splits",
+    "median_s": 0.5010558748617768,
+    "times_s": [
+      0.4967425838112831,
+      0.5010558748617768,
+      0.5036818329244852
+    ],
+    "finite": true,
+    "rms_vs_reference": 0.0,
+    "relative_rms_vs_reference": 0.0
+  },
+  {
+    "length": 146,
+    "variant": "mlx_fp32",
+    "median_s": 0.18476491561159492,
+    "times_s": [
+      0.18476491561159492,
+      0.1835889588110149,
+      0.18554620817303658
+    ],
+    "finite": true,
+    "rms_vs_reference": 0.7314414978027344,
+    "relative_rms_vs_reference": 0.006329131778329611
+  },
+  {
+    "length": 146,
+    "variant": "mlx_fp16",
+    "median_s": 0.11610437510535121,
+    "times_s": [
+      0.1125014997087419,
+      0.11610437510535121,
+      0.1214306247420609
+    ],
+    "finite": true,
+    "rms_vs_reference": 0.7863507270812988,
+    "relative_rms_vs_reference": 0.006804259028285742
+  },
+  {
+    "length": 146,
+    "variant": "mlx_fp16_metal",
+    "median_s": 0.10535329207777977,
+    "times_s": [
+      0.10375824989750981,
+      0.10535329207777977,
+      0.11131283408030868
+    ],
+    "finite": true,
+    "rms_vs_reference": 0.7296293377876282,
+    "relative_rms_vs_reference": 0.006313451565802097
+  },
+  {
+    "length": 238,
+    "variant": "torch_chunk64",
+    "median_s": 1.4716827920638025,
+    "times_s": [
+      1.4716827920638025,
+      1.4667690410278738,
+      1.472715042065829
+    ],
+    "finite": true,
+    "rms_vs_reference": 0.0,
+    "relative_rms_vs_reference": 0.0
+  },
+  {
+    "length": 238,
+    "variant": "torch_unchunked",
+    "median_s": 1.493187583051622,
+    "times_s": [
+      1.492818458005786,
+      1.5076083331368864,
+      1.493187583051622
+    ],
+    "finite": true,
+    "rms_vs_reference": 0.0,
+    "relative_rms_vs_reference": 0.0
+  },
+  {
+    "length": 238,
+    "variant": "torch_split_weights",
+    "median_s": 1.5353976250626147,
+    "times_s": [
+      1.5353976250626147,
+      1.5347817917354405,
+      1.5699349995702505
+    ],
+    "finite": true,
+    "rms_vs_reference": 0.0,
+    "relative_rms_vs_reference": 0.0
+  },
+  {
+    "length": 238,
+    "variant": "torch_contiguous_splits",
+    "median_s": 1.7507184590213,
+    "times_s": [
+      1.7652461668476462,
+      1.7507184590213,
+      1.7462499998509884
+    ],
+    "finite": true,
+    "rms_vs_reference": 0.0,
+    "relative_rms_vs_reference": 0.0
+  },
+  {
+    "length": 238,
+    "variant": "mlx_fp32",
+    "median_s": 0.6157184587791562,
+    "times_s": [
+      0.6157184587791562,
+      0.6079721660353243,
+      0.6212121248245239
+    ],
+    "finite": true,
+    "rms_vs_reference": 0.7163902521133423,
+    "relative_rms_vs_reference": 0.006138953380286694
+  },
+  {
+    "length": 238,
+    "variant": "mlx_fp16",
+    "median_s": 0.3589135413058102,
+    "times_s": [
+      0.35930908331647515,
+      0.350894708186388,
+      0.3589135413058102
+    ],
+    "finite": true,
+    "rms_vs_reference": 1.0028175115585327,
+    "relative_rms_vs_reference": 0.008593430742621422
+  },
+  {
+    "length": 238,
+    "variant": "mlx_fp16_metal",
+    "median_s": 0.34806941729038954,
+    "times_s": [
+      0.3568467078730464,
+      0.34783083433285356,
+      0.34806941729038954
+    ],
+    "finite": true,
+    "rms_vs_reference": 0.9509432315826416,
+    "relative_rms_vs_reference": 0.008148904889822006
+  }
+]

@@ -1,0 +1,51 @@
+{
+  "checkpoint": "8fc3ff471022fdce52c77030685eb775de0c00a3",
+  "esmc": "45b0fa5d7fb06faefbd5e3b89bdcef35d564e79a",
+  "chip": "Apple M5 Max",
+  "unified_memory_gib": 128,
+  "torch": "2.15.0",
+  "mlx": "0.32.3",
+  "seed": 3,
+  "case": "GFP 238",
+  "settings": {
+    "num_loops": 3,
+    "num_sampling_steps": 20,
+    "num_diffusion_samples": 1,
+    "lm_dropout": 0.0,
+    "esmc_precision": "fp32",
+    "MLX_ENABLE_TF32": "0"
+  },
+  "activation_artifact": {
+    "local_path": "/tmp/esm_gfp_native_seed3.pt",
+    "bytes": 1162404317,
+    "sha256": "a66f0b3c16d768dbd5439676459df162ded43ca40e5b13bad971775b215be0e6",
+    "included_in_repository": false
+  },
+  "native_replay_max_abs": 0.0,
+  "ablation_scope": "Policy selection used seed 3 only; seeds 0, 1, 2, 4, 5, 6, 7 are separate validation inputs.",
+  "validation": {
+    "matched_pairs_per_backend": 24,
+    "seeds": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7
+    ],
+    "timing_repeats": 5,
+    "cpu_passed": 403,
+    "focused_passed": 29,
+    "focused_mps_executions": 21,
+    "focused_cpu_contracts": 8,
+    "native_replays_exact": 10,
+    "float32_mlx_passed_vs_torch": 23,
+    "selective_passed_vs_torch": 21,
+    "selective_passed_vs_float32_mlx": 22,
+    "all_numerical_gates_passed": false,
+    "benchmark_exit_code": 1,
+    "runtime_fallbacks": 0
+  }
+}

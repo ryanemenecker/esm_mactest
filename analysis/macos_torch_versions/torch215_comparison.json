@@ -1,0 +1,141 @@
+{
+  "environment": {
+    "python": "3.12.16 (main, Oct 26 2026, 11:31:43) [Clang 21.1.8 ]",
+    "macos": "26.6.2",
+    "torch": "2.15.0",
+    "torch_git": "d0f2af8b66b20da4baa50644c0cd3f887a2eae2e",
+    "torch_file": "/Users/ryanemenecker/miniconda3/envs/esm/lib/python3.12/site-packages/torch/__init__.py",
+    "PYTORCH_MPS_FAST_MATH": "0",
+    "PYTORCH_MPS_PREFER_METAL": "unset",
+    "PYTORCH_ENABLE_MPS_FALLBACK": "unset"
+  },
+  "settings": {
+    "checkpoint": "/Users/ryanemenecker/.cache/huggingface/hub/models--biohub--ESMFold2/snapshots/8fc3ff471022fdce52c77030685eb775de0c00a3",
+    "esmc_checkpoint": "/Users/ryanemenecker/.cache/huggingface/hub/models--biohub--ESMC-6B/snapshots/45b0fa5d7fb06faefbd5e3b89bdcef35d564e79a",
+    "ccd_cache": "/Users/ryanemenecker/.cache/huggingface/hub/models--biohub--ESMFold2/snapshots/8fc3ff471022fdce52c77030685eb775de0c00a3",
+    "output": "/tmp/esm_torch215_comparison.json",
+    "snapshot_dir": "/tmp/esm_torch215_snapshots",
+    "reference_dir": null,
+    "cases": [
+      "ubiquitin",
+      "gfp",
+      "heterodimer"
+    ],
+    "seeds": [
+      0,
+      1,
+      3,
+      6
+    ],
+    "repeats": 3,
+    "profile": true,
+    "captured_trunks": "/tmp/esm_gfp_native_seed3.pt"
+  },
+  "precision": "native PyTorch float32, MLX disabled, 3 requested loops, 20 steps, 1 sample, lm_dropout=0",
+  "rows": [
+    {
+      "case": "ubiquitin",
+      "length": 76,
+      "median_s": 0.8927864576689899,
+      "times_s": [
+        0.8918624590151012,
+        0.8973342077806592,
+        0.8927864576689899
+      ],
+      "timing_spread_ratio": 1.0061351935046134,
+      "timing_stable": true,
+      "coordinates_finite": true,
+      "comparisons": [],
+      "agreement_passed": null,
+      "stage_profile_s": {
+        "inputs_embedder": 0.0033445418812334538,
+        "esmc": 0.121330791618675,
+        "language_model": 0.0016485420055687428,
+        "lm_encoder": 0.04388962546363473,
+        "folding_trunk": 0.4904158739373088,
+        "parcae_coda": 0.005876415874809027,
+        "diffusion": 0.14707416575402021,
+        "confidence_head": 0.01330629177391529,
+        "other": 0.07634779391810298
+      }
+    },
+    {
+      "case": "gfp",
+      "length": 238,
+      "median_s": 7.926875084172934,
+      "times_s": [
+        7.881998207885772,
+        7.926875084172934,
+        8.053759125061333
+      ],
+      "timing_spread_ratio": 1.0217915448145773,
+      "timing_stable": true,
+      "coordinates_finite": true,
+      "comparisons": [],
+      "agreement_passed": null,
+      "stage_profile_s": {
+        "inputs_embedder": 0.006148125045001507,
+        "esmc": 0.30070762522518635,
+        "language_model": 0.007916541304439306,
+        "lm_encoder": 0.5195608744397759,
+        "folding_trunk": 6.130589583422989,
+        "parcae_coda": 0.06655108276754618,
+        "diffusion": 0.39205975038930774,
+        "confidence_head": 0.13480195915326476,
+        "other": 0.7693680413067341
+      }
+    },
+    {
+      "case": "heterodimer",
+      "length": 136,
+      "median_s": 2.5156142082996666,
+      "times_s": [
+        2.5249399160966277,
+        2.5156142082996666,
+        2.4879561248235404
+      ],
+      "timing_spread_ratio": 1.0148651300173994,
+      "timing_stable": true,
+      "coordinates_finite": true,
+      "comparisons": [],
+      "agreement_passed": null,
+      "stage_profile_s": {
+        "inputs_embedder": 0.004127250052988529,
+        "esmc": 0.18774495786055923,
+        "language_model": 0.0031554168090224266,
+        "lm_encoder": 0.1416514585725963,
+        "folding_trunk": 1.6592207909561694,
+        "parcae_coda": 0.01810162514448166,
+        "diffusion": 0.23454529233276844,
+        "confidence_head": 0.04062979109585285,
+        "other": 0.2084722090512514
+      }
+    }
+  ],
+  "identical_input_trunks": [
+    {
+      "call": 0,
+      "rms": 0.0,
+      "relative_rms": 0.0,
+      "max_abs": 0.0
+    },
+    {
+      "call": 1,
+      "rms": 0.0,
+      "relative_rms": 0.0,
+      "max_abs": 0.0
+    },
+    {
+      "call": 2,
+      "rms": 0.0,
+      "relative_rms": 0.0,
+      "max_abs": 0.0
+    },
+    {
+      "call": 3,
+      "rms": 0.0,
+      "relative_rms": 0.0,
+      "max_abs": 0.0
+    }
+  ]
+}

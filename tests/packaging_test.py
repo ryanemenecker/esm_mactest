@@ -77,8 +77,17 @@ def base_requirements(project) -> list[Requirement]:
     return [Requirement(spec) for spec in project["dependencies"]]
 
 
-def test_there_are_no_extras(project):
-    assert "optional-dependencies" not in project
+def test_mlx_is_an_optional_apple_silicon_extra(project):
+    assert set(project["optional-dependencies"]) == {"mlx"}
+    requirements = [
+        Requirement(spec) for spec in project["optional-dependencies"]["mlx"]
+    ]
+    assert {r.name for r in requirements} == {"mlx", "torch"}
+    for requirement in requirements:
+        assert requirement.marker is not None
+        assert requirement.marker.evaluate(OTHER_PLATFORMS["macos-arm64"])
+        assert not requirement.marker.evaluate(LINUX_X86)
+        assert not requirement.marker.evaluate(OTHER_PLATFORMS["windows"])
 
 
 def test_no_unrecognised_project_fields(project):

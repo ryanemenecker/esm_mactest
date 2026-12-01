@@ -56,6 +56,12 @@ dependencies = [
   "triton>=3.6; sys_platform == 'linux' and platform_machine == 'x86_64'",
 ]
 
+[project.optional-dependencies]
+mlx = [
+  "mlx>=0.32.3,<0.33; sys_platform == 'darwin' and platform_machine == 'arm64'",
+  "torch>=2.15; sys_platform == 'darwin' and platform_machine == 'arm64'",
+]
+
 # Pytest
 [tool.pytest.ini_options]
 addopts = """
@@ -67,6 +73,7 @@ addopts = """
 """
 markers = [
   "gpu: requires a CUDA device",
+  "mps: requires an Apple GPU and the optional MLX backend",
   "manual: run by hand, never by CI",
   "merge_only: needs a real published checkpoint (network or staged weights)",
 ]
@@ -80,7 +87,7 @@ where = ["."]
 include = ["esm*"]
 
 [tool.setuptools.package-data]
-esm = ["data/*"]
+esm = ["data/*", "models/esmfold2/mlx_backend/LICENSE"]
 
 [tool.pixi.workspace]
 channels = ["conda-forge"]
@@ -229,6 +236,8 @@ replace-imports-with-any = [
     "scipy.spatial",
     "flash_attn",
     "flash_attn.**",
+    "mlx",
+    "mlx.**",
     "zstd",
 ]
 

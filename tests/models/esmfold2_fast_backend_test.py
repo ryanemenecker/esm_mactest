@@ -1,16 +1,26 @@
 """End-to-end contracts of the approximate kernels behind ``set_kernel_backend("fast")``."""
 
+import importlib
+
 import pytest
 import torch
 import torch.nn.functional as F
 
 from esm.models.esmfold2 import layers as L
-from esm.models.esmfold2.kernels import fused_dit
 from esm.models.esmfold2.layers import (
     DiffusionTransformer,
     PairUpdateBlock,
     SWAAtomTransformer,
     Transition,
+)
+
+pytestmark = pytest.mark.skipif(
+    not torch.cuda.is_available(), reason="requires CUDA kernels"
+)
+fused_dit = (
+    importlib.import_module("esm.models.esmfold2.kernels.fused_dit")
+    if torch.cuda.is_available()
+    else None
 )
 
 D_ATOM, ATOM_HEADS, ATOM_BLOCKS = 128, 4, 3

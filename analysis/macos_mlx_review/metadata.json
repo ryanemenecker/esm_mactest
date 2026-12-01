@@ -1,0 +1,14 @@
+{
+  "date": "2026-11-30",
+  "local_commit": "d49ee4606ea4a95a8bc7388171a6e21fefdf1c26",
+  "reviewed_commit": "593ef3ee6a9cc12216a138550719567d8d6e1d72",
+  "chip": "Apple M5 Max",
+  "unified_memory_bytes": 137438953472,
+  "macos": "26.6.2",
+  "python": "3.12.16",
+  "torch": "2.15.0",
+  "mlx": "0.32.3",
+  "MLX_ENABLE_TF32": "unset for reported timing tables",
+  "timing_method": "one warm-up followed by median of three synchronized runs; extra-operation probes use median of nine",
+  "scope": "native 48-block ESMFold2 checkpoint; full-fold comparison replaces only four trunk stacks; ESMC remains fp32 PyTorch; no MLX diffusion/quantization/adaptive stopping in local full-fold comparison"
+}

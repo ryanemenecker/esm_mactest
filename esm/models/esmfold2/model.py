@@ -969,6 +969,26 @@ class EsmFold2Model(HubPreTrainedModel):
             model.set_esmc_precision(esmc_precision)
         return model.to(device)
 
+    def set_mlx_backend(
+        self,
+        enabled: bool = True,
+        *,
+        dtype: str = "float32",
+        max_tokens: int = 512,
+        atom_pooling: bool = False,
+    ) -> None:
+        """Opt into MLX trunks and compact pooling for MPS inference.
+
+        Torch parameters/checkpoints remain authoritative. Training, autograd,
+        other devices, distributed row layouts and inputs above the unchunked
+        pair budget retain the PyTorch path. See cookbook/local/macos_mlx.md.
+        """
+        from esm.models.esmfold2.mlx_backend import configure
+
+        configure(
+            self, enabled, dtype=dtype, max_tokens=max_tokens, atom_pooling=atom_pooling
+        )
+
     def set_kernel_backend(self, backend: str | None) -> None:
         """Select kernel backend.
 

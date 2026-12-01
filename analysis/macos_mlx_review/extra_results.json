@@ -1,0 +1,50 @@
+[
+  {
+    "length": 238,
+    "dense_max_abs_error_vs_numpy": 0.0010470151901245117,
+    "segment_max_abs_error_vs_numpy": 0.0
+  },
+  {
+    "name": "pool_dense_L238",
+    "median_ms": 0.38120895624160767,
+    "max_abs_error": 0.0
+  },
+  {
+    "name": "pool_segment_L238",
+    "median_ms": 0.21520769223570824,
+    "max_abs_error": 0.0010470151901245117
+  },
+  {
+    "length": 238,
+    "dense_map_bytes": 1812608,
+    "offsets_and_counts_bytes": 1908
+  },
+  {
+    "length": 1000,
+    "dense_max_abs_error_vs_numpy": 0.0009659528732299805,
+    "segment_max_abs_error_vs_numpy": 0.0
+  },
+  {
+    "name": "pool_dense_L1000",
+    "median_ms": 1.845375169068575,
+    "max_abs_error": 0.0
+  },
+  {
+    "name": "pool_segment_L1000",
+    "median_ms": 0.24029193446040154,
+    "max_abs_error": 0.0009659528732299805
+  },
+  {
+    "length": 1000,
+    "dense_map_bytes": 32000000,
+    "offsets_and_counts_bytes": 8004
+  },
+  {
+    "name": "torch_to_mlx_numpy_238",
+    "median_ms": 1.8490827642381191
+  },
+  {
+    "name": "torch_to_mlx_dlpack_238",
+    "median_ms": 0.025582965463399887
+  }
+]

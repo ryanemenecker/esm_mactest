@@ -293,6 +293,10 @@ with open("1mht_pred.cif", "w") as f:
 
 > **AMD ROCm users:** use ROCm 6.4 or newer. `esm` requires PyTorch 2.11 or newer.
 
+Apple silicon users can opt into an MLX trunk backend. See the
+[macOS MLX guide](cookbook/local/macos_mlx.md) for installation, precision,
+PyTorch fallbacks, compact atom pooling, and numerical/performance validation.
+
 ### Running ESMFold2 Through the Biohub Platform
 
 Install the `esm` Python package

@@ -1,0 +1,280 @@
+{
+  "rows": [
+    {
+      "mode": "mlx_float32",
+      "vs_torch": {
+        "coordinates_finite": true,
+        "aligned_all_atom_rmsd": 0.007406663564062468,
+        "max_abs_plddt_difference": 0.003608405590057373,
+        "abs_ptm_difference": 1.430511474609375e-06,
+        "abs_iptm_difference": 0.0
+      }
+    },
+    {
+      "mode": "original_mixed",
+      "vs_torch": {
+        "coordinates_finite": true,
+        "aligned_all_atom_rmsd": 0.26660399942484864,
+        "max_abs_plddt_difference": 0.02313411235809326,
+        "abs_ptm_difference": 0.0017123818397521973,
+        "abs_iptm_difference": 0.0
+      },
+      "vs_float32": {
+        "coordinates_finite": true,
+        "aligned_all_atom_rmsd": 0.26962354030562324,
+        "max_abs_plddt_difference": 0.023126333951950073,
+        "abs_ptm_difference": 0.0017109513282775879,
+        "abs_iptm_difference": 0.0
+      }
+    },
+    {
+      "mode": "ffn_input_half_tail16",
+      "policy": {
+        "input_half": false,
+        "contraction_half": false,
+        "emit_half": false,
+        "gate_half": false,
+        "ffn_in_half": true,
+        "ffn_out_half": false,
+        "strict_tail": 16,
+        "main_only": true
+      },
+      "vs_torch": {
+        "coordinates_finite": true,
+        "aligned_all_atom_rmsd": 0.2645111974420247,
+        "max_abs_plddt_difference": 0.018290579319000244,
+        "abs_ptm_difference": 0.0012760460376739502,
+        "abs_iptm_difference": 0.0
+      },
+      "vs_float32": {
+        "coordinates_finite": true,
+        "aligned_all_atom_rmsd": 0.2681105437756925,
+        "max_abs_plddt_difference": 0.018323034048080444,
+        "abs_ptm_difference": 0.0012746155261993408,
+        "abs_iptm_difference": 0.0
+      },
+      "stats": {
+        "folding_trunk": {
+          "trunk_calls": 4,
+          "pool_calls": 0,
+          "fallbacks": 0,
+          "last_fallback": null
+        },
+        "lm_encoder": {
+          "trunk_calls": 4,
+          "pool_calls": 0,
+          "fallbacks": 0,
+          "last_fallback": null
+        },
+        "parcae_coda": {
+          "trunk_calls": 1,
+          "pool_calls": 0,
+          "fallbacks": 0,
+          "last_fallback": null
+        },
+        "confidence_head.folding_trunk": {
+          "trunk_calls": 1,
+          "pool_calls": 0,
+          "fallbacks": 0,
+          "last_fallback": null
+        }
+      },
+      "captured_trunks": [
+        {
+          "call": 0,
+          "rms": 0.017670277506113052,
+          "relative_rms": 0.000129342355648987,
+          "max_abs": 0.9598388671875,
+          "reference_rms": 136.6163330078125
+        },
+        {
+          "call": 1,
+          "rms": 0.014371264725923538,
+          "relative_rms": 9.900693112285808e-05,
+          "max_abs": 0.522216796875,
+          "reference_rms": 145.1541290283203
+        },
+        {
+          "call": 2,
+          "rms": 0.013626248575747013,
+          "relative_rms": 9.201799548463896e-05,
+          "max_abs": 0.5867919921875,
+          "reference_rms": 148.08242797851562
+        },
+        {
+          "call": 3,
+          "rms": 0.013494759798049927,
+          "relative_rms": 9.062122990144417e-05,
+          "max_abs": 0.5615234375,
+          "reference_rms": 148.9138946533203
+        }
+      ]
+    },
+    {
+      "mode": "ffn_input_half_tail24",
+      "policy": {
+        "input_half": false,
+        "contraction_half": false,
+        "emit_half": false,
+        "gate_half": false,
+        "ffn_in_half": true,
+        "ffn_out_half": false,
+        "strict_tail": 24,
+        "main_only": true
+      },
+      "vs_torch": {
+        "coordinates_finite": true,
+        "aligned_all_atom_rmsd": 0.22586960766560696,
+        "max_abs_plddt_difference": 0.023343682289123535,
+        "abs_ptm_difference": 0.0014081895351409912,
+        "abs_iptm_difference": 0.0
+      },
+      "vs_float32": {
+        "coordinates_finite": true,
+        "aligned_all_atom_rmsd": 0.2292391226832542,
+        "max_abs_plddt_difference": 0.023335903882980347,
+        "abs_ptm_difference": 0.0014067590236663818,
+        "abs_iptm_difference": 0.0
+      },
+      "stats": {
+        "folding_trunk": {
+          "trunk_calls": 4,
+          "pool_calls": 0,
+          "fallbacks": 0,
+          "last_fallback": null
+        },
+        "lm_encoder": {
+          "trunk_calls": 4,
+          "pool_calls": 0,
+          "fallbacks": 0,
+          "last_fallback": null
+        },
+        "parcae_coda": {
+          "trunk_calls": 1,
+          "pool_calls": 0,
+          "fallbacks": 0,
+          "last_fallback": null
+        },
+        "confidence_head.folding_trunk": {
+          "trunk_calls": 1,
+          "pool_calls": 0,
+          "fallbacks": 0,
+          "last_fallback": null
+        }
+      },
+      "captured_trunks": [
+        {
+          "call": 0,
+          "rms": 0.015302243642508984,
+          "relative_rms": 0.0001120088854804635,
+          "max_abs": 0.9268798828125,
+          "reference_rms": 136.6163330078125
+        },
+        {
+          "call": 1,
+          "rms": 0.011765055358409882,
+          "relative_rms": 8.105215965770185e-05,
+          "max_abs": 0.5234375,
+          "reference_rms": 145.1541290283203
+        },
+        {
+          "call": 2,
+          "rms": 0.010703849606215954,
+          "relative_rms": 7.228305184980854e-05,
+          "max_abs": 0.3748779296875,
+          "reference_rms": 148.08242797851562
+        },
+        {
+          "call": 3,
+          "rms": 0.011224346235394478,
+          "relative_rms": 7.537474448326975e-05,
+          "max_abs": 0.418212890625,
+          "reference_rms": 148.9138946533203
+        }
+      ]
+    },
+    {
+      "mode": "ffn_input_half_tail32",
+      "policy": {
+        "input_half": false,
+        "contraction_half": false,
+        "emit_half": false,
+        "gate_half": false,
+        "ffn_in_half": true,
+        "ffn_out_half": false,
+        "strict_tail": 32,
+        "main_only": true
+      },
+      "vs_torch": {
+        "coordinates_finite": true,
+        "aligned_all_atom_rmsd": 0.23448905609743256,
+        "max_abs_plddt_difference": 0.023666054010391235,
+        "abs_ptm_difference": 0.0016443431377410889,
+        "abs_iptm_difference": 0.0
+      },
+      "vs_float32": {
+        "coordinates_finite": true,
+        "aligned_all_atom_rmsd": 0.23750451155558325,
+        "max_abs_plddt_difference": 0.023658275604248047,
+        "abs_ptm_difference": 0.0016429126262664795,
+        "abs_iptm_difference": 0.0
+      },
+      "stats": {
+        "folding_trunk": {
+          "trunk_calls": 4,
+          "pool_calls": 0,
+          "fallbacks": 0,
+          "last_fallback": null
+        },
+        "lm_encoder": {
+          "trunk_calls": 4,
+          "pool_calls": 0,
+          "fallbacks": 0,
+          "last_fallback": null
+        },
+        "parcae_coda": {
+          "trunk_calls": 1,
+          "pool_calls": 0,
+          "fallbacks": 0,
+          "last_fallback": null
+        },
+        "confidence_head.folding_trunk": {
+          "trunk_calls": 1,
+          "pool_calls": 0,
+          "fallbacks": 0,
+          "last_fallback": null
+        }
+      },
+      "captured_trunks": [
+        {
+          "call": 0,
+          "rms": 0.011423339135944843,
+          "relative_rms": 8.361620712094009e-05,
+          "max_abs": 0.60498046875,
+          "reference_rms": 136.6163330078125
+        },
+        {
+          "call": 1,
+          "rms": 0.008817401714622974,
+          "relative_rms": 6.074509656173177e-05,
+          "max_abs": 0.341796875,
+          "reference_rms": 145.1541290283203
+        },
+        {
+          "call": 2,
+          "rms": 0.008488064631819725,
+          "relative_rms": 5.7319863117299974e-05,
+          "max_abs": 0.3543701171875,
+          "reference_rms": 148.08242797851562
+        },
+        {
+          "call": 3,
+          "rms": 0.010454493574798107,
+          "relative_rms": 7.0204958319664e-05,
+          "max_abs": 0.3953857421875,
+          "reference_rms": 148.9138946533203
+        }
+      ]
+    }
+  ]
+}

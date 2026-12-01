@@ -1,0 +1,105 @@
+{
+  "date": "2026-12-01",
+  "rows": [
+    {
+      "torch": "2.15.0",
+      "case": "ubiquitin",
+      "median_s": 0.8927864576689899,
+      "speedup_vs_215": 1.0,
+      "latency_reduction_percent": 0.0,
+      "agreement_passed": null,
+      "max_rmsd_vs_215": null,
+      "max_plddt_difference_vs_215": null
+    },
+    {
+      "torch": "2.15.0",
+      "case": "gfp",
+      "median_s": 7.926875084172934,
+      "speedup_vs_215": 1.0,
+      "latency_reduction_percent": 0.0,
+      "agreement_passed": null,
+      "max_rmsd_vs_215": null,
+      "max_plddt_difference_vs_215": null
+    },
+    {
+      "torch": "2.15.0",
+      "case": "heterodimer",
+      "median_s": 2.5156142082996666,
+      "speedup_vs_215": 1.0,
+      "latency_reduction_percent": 0.0,
+      "agreement_passed": null,
+      "max_rmsd_vs_215": null,
+      "max_plddt_difference_vs_215": null
+    },
+    {
+      "torch": "2.16.0.dev20261130",
+      "case": "ubiquitin",
+      "median_s": 0.8146371673792601,
+      "speedup_vs_215": 1.0959314077715618,
+      "latency_reduction_percent": 8.753413497531405,
+      "agreement_passed": true,
+      "max_rmsd_vs_215": 0.01278909123401616,
+      "max_plddt_difference_vs_215": 0.006232798099517822
+    },
+    {
+      "torch": "2.16.0.dev20261130",
+      "case": "gfp",
+      "median_s": 7.537142333108932,
+      "speedup_vs_215": 1.051708291264714,
+      "latency_reduction_percent": 4.916600134675464,
+      "agreement_passed": false,
+      "max_rmsd_vs_215": 0.9271426797819117,
+      "max_plddt_difference_vs_215": 0.07643246650695801
+    },
+    {
+      "torch": "2.16.0.dev20261130",
+      "case": "heterodimer",
+      "median_s": 2.310569250024855,
+      "speedup_vs_215": 1.0887421825909809,
+      "latency_reduction_percent": 8.150890450463933,
+      "agreement_passed": true,
+      "max_rmsd_vs_215": 0.029035885109939905,
+      "max_plddt_difference_vs_215": 0.01336979866027832
+    },
+    {
+      "torch": "2.17.0.dev20261201",
+      "case": "ubiquitin",
+      "median_s": 0.8101531248539686,
+      "speedup_vs_215": 1.1019971784098421,
+      "latency_reduction_percent": 9.25566602239597,
+      "agreement_passed": true,
+      "max_rmsd_vs_215": 0.006458661730450201,
+      "max_plddt_difference_vs_215": 0.00634455680847168
+    },
+    {
+      "torch": "2.17.0.dev20261201",
+      "case": "gfp",
+      "median_s": 7.53834620770067,
+      "speedup_vs_215": 1.0515403333526085,
+      "latency_reduction_percent": 4.901412881452039,
+      "agreement_passed": false,
+      "max_rmsd_vs_215": 1.098947262592503,
+      "max_plddt_difference_vs_215": 0.09208366274833679
+    },
+    {
+      "torch": "2.17.0.dev20261201",
+      "case": "heterodimer",
+      "median_s": 2.3179553751833737,
+      "speedup_vs_215": 1.085272924247153,
+      "latency_reduction_percent": 7.857279246720939,
+      "agreement_passed": true,
+      "max_rmsd_vs_215": 0.03186144933488135,
+      "max_plddt_difference_vs_215": 0.013928800821304321
+    }
+  ],
+  "versions_modified_in_existing_environments": false,
+  "latest_stable_verified": "2.15.0",
+  "nightly_index": "https://download.pytorch.org/whl/nightly/cpu",
+  "rollback_checks": {
+    "cpu_passed": 404,
+    "focused_passed": 23,
+    "focused_real_mps": 14,
+    "focused_cpu_contracts": 9
+  },
+  "nightly_validation_scope": "Native PyTorch float32 only; MLX disabled. Snapshot NPZ files remain in /tmp."
+}

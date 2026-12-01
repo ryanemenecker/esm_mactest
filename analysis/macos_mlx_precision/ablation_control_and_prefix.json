@@ -1,0 +1,280 @@
+{
+  "rows": [
+    {
+      "mode": "mlx_float32",
+      "vs_torch": {
+        "coordinates_finite": true,
+        "aligned_all_atom_rmsd": 0.023916392175773727,
+        "max_abs_plddt_difference": 0.004630297422409058,
+        "abs_ptm_difference": 1.7821788787841797e-05,
+        "abs_iptm_difference": 0.0
+      }
+    },
+    {
+      "mode": "original_mixed",
+      "vs_torch": {
+        "coordinates_finite": true,
+        "aligned_all_atom_rmsd": 1.2117707924849228,
+        "max_abs_plddt_difference": 0.02469456195831299,
+        "abs_ptm_difference": 0.005448818206787109,
+        "abs_iptm_difference": 0.0
+      },
+      "vs_float32": {
+        "coordinates_finite": true,
+        "aligned_all_atom_rmsd": 1.1994225400836798,
+        "max_abs_plddt_difference": 0.024643361568450928,
+        "abs_ptm_difference": 0.005466639995574951,
+        "abs_iptm_difference": 0.0
+      }
+    },
+    {
+      "mode": "all_strict",
+      "policy": {
+        "input_half": false,
+        "contraction_half": false,
+        "emit_half": false,
+        "gate_half": false,
+        "ffn_in_half": false,
+        "ffn_out_half": false,
+        "strict_tail": 0,
+        "main_only": true
+      },
+      "vs_torch": {
+        "coordinates_finite": true,
+        "aligned_all_atom_rmsd": 0.009261494823581247,
+        "max_abs_plddt_difference": 0.01111900806427002,
+        "abs_ptm_difference": 4.285573959350586e-05,
+        "abs_iptm_difference": 0.0
+      },
+      "vs_float32": {
+        "coordinates_finite": true,
+        "aligned_all_atom_rmsd": 0.017670603769165884,
+        "max_abs_plddt_difference": 0.006488710641860962,
+        "abs_ptm_difference": 6.0677528381347656e-05,
+        "abs_iptm_difference": 0.0
+      },
+      "stats": {
+        "folding_trunk": {
+          "trunk_calls": 4,
+          "pool_calls": 0,
+          "fallbacks": 0,
+          "last_fallback": null
+        },
+        "lm_encoder": {
+          "trunk_calls": 4,
+          "pool_calls": 0,
+          "fallbacks": 0,
+          "last_fallback": null
+        },
+        "parcae_coda": {
+          "trunk_calls": 1,
+          "pool_calls": 0,
+          "fallbacks": 0,
+          "last_fallback": null
+        },
+        "confidence_head.folding_trunk": {
+          "trunk_calls": 1,
+          "pool_calls": 0,
+          "fallbacks": 0,
+          "last_fallback": null
+        }
+      },
+      "captured_trunks": [
+        {
+          "call": 0,
+          "rms": 6.742968980688602e-05,
+          "relative_rms": 4.93569757509249e-07,
+          "max_abs": 0.00244140625,
+          "reference_rms": 136.6163330078125
+        },
+        {
+          "call": 1,
+          "rms": 6.654984463239089e-05,
+          "relative_rms": 4.584771033933066e-07,
+          "max_abs": 0.0025634765625,
+          "reference_rms": 145.1541290283203
+        },
+        {
+          "call": 2,
+          "rms": 6.385913729900494e-05,
+          "relative_rms": 4.3124049398102215e-07,
+          "max_abs": 0.002685546875,
+          "reference_rms": 148.08242797851562
+        },
+        {
+          "call": 3,
+          "rms": 6.359875260386616e-05,
+          "relative_rms": 4.2708407477221044e-07,
+          "max_abs": 0.00244140625,
+          "reference_rms": 148.9138946533203
+        }
+      ]
+    },
+    {
+      "mode": "ffn_input_half_tail40",
+      "policy": {
+        "input_half": false,
+        "contraction_half": false,
+        "emit_half": false,
+        "gate_half": false,
+        "ffn_in_half": true,
+        "ffn_out_half": false,
+        "strict_tail": 40,
+        "main_only": true
+      },
+      "vs_torch": {
+        "coordinates_finite": true,
+        "aligned_all_atom_rmsd": 0.031706107248990624,
+        "max_abs_plddt_difference": 0.012801527976989746,
+        "abs_ptm_difference": 5.6862831115722656e-05,
+        "abs_iptm_difference": 0.0
+      },
+      "vs_float32": {
+        "coordinates_finite": true,
+        "aligned_all_atom_rmsd": 0.052951292085945526,
+        "max_abs_plddt_difference": 0.013709843158721924,
+        "abs_ptm_difference": 3.904104232788086e-05,
+        "abs_iptm_difference": 0.0
+      },
+      "stats": {
+        "folding_trunk": {
+          "trunk_calls": 4,
+          "pool_calls": 0,
+          "fallbacks": 0,
+          "last_fallback": null
+        },
+        "lm_encoder": {
+          "trunk_calls": 4,
+          "pool_calls": 0,
+          "fallbacks": 0,
+          "last_fallback": null
+        },
+        "parcae_coda": {
+          "trunk_calls": 1,
+          "pool_calls": 0,
+          "fallbacks": 0,
+          "last_fallback": null
+        },
+        "confidence_head.folding_trunk": {
+          "trunk_calls": 1,
+          "pool_calls": 0,
+          "fallbacks": 0,
+          "last_fallback": null
+        }
+      },
+      "captured_trunks": [
+        {
+          "call": 0,
+          "rms": 0.010639173910021782,
+          "relative_rms": 7.787629874655977e-05,
+          "max_abs": 0.506591796875,
+          "reference_rms": 136.6163330078125
+        },
+        {
+          "call": 1,
+          "rms": 0.007236771285533905,
+          "relative_rms": 4.985577106708661e-05,
+          "max_abs": 0.288818359375,
+          "reference_rms": 145.1541290283203
+        },
+        {
+          "call": 2,
+          "rms": 0.007057609036564827,
+          "relative_rms": 4.7660003474447876e-05,
+          "max_abs": 0.3681640625,
+          "reference_rms": 148.08242797851562
+        },
+        {
+          "call": 3,
+          "rms": 0.008219334296882153,
+          "relative_rms": 5.519521437236108e-05,
+          "max_abs": 0.271240234375,
+          "reference_rms": 148.9138946533203
+        }
+      ]
+    },
+    {
+      "mode": "ffn_input_half_tail44",
+      "policy": {
+        "input_half": false,
+        "contraction_half": false,
+        "emit_half": false,
+        "gate_half": false,
+        "ffn_in_half": true,
+        "ffn_out_half": false,
+        "strict_tail": 44,
+        "main_only": true
+      },
+      "vs_torch": {
+        "coordinates_finite": true,
+        "aligned_all_atom_rmsd": 0.06119195267861368,
+        "max_abs_plddt_difference": 0.005566060543060303,
+        "abs_ptm_difference": 0.00043204426765441895,
+        "abs_iptm_difference": 0.0
+      },
+      "vs_float32": {
+        "coordinates_finite": true,
+        "aligned_all_atom_rmsd": 0.047848136759486334,
+        "max_abs_plddt_difference": 0.005878090858459473,
+        "abs_ptm_difference": 0.00044986605644226074,
+        "abs_iptm_difference": 0.0
+      },
+      "stats": {
+        "folding_trunk": {
+          "trunk_calls": 4,
+          "pool_calls": 0,
+          "fallbacks": 0,
+          "last_fallback": null
+        },
+        "lm_encoder": {
+          "trunk_calls": 4,
+          "pool_calls": 0,
+          "fallbacks": 0,
+          "last_fallback": null
+        },
+        "parcae_coda": {
+          "trunk_calls": 1,
+          "pool_calls": 0,
+          "fallbacks": 0,
+          "last_fallback": null
+        },
+        "confidence_head.folding_trunk": {
+          "trunk_calls": 1,
+          "pool_calls": 0,
+          "fallbacks": 0,
+          "last_fallback": null
+        }
+      },
+      "captured_trunks": [
+        {
+          "call": 0,
+          "rms": 0.006870186422020197,
+          "relative_rms": 5.028817759011872e-05,
+          "max_abs": 0.2850341796875,
+          "reference_rms": 136.6163330078125
+        },
+        {
+          "call": 1,
+          "rms": 0.0056389314122498035,
+          "relative_rms": 3.884788748109713e-05,
+          "max_abs": 0.21337890625,
+          "reference_rms": 145.1541290283203
+        },
+        {
+          "call": 2,
+          "rms": 0.004988052882254124,
+          "relative_rms": 3.368430043337867e-05,
+          "max_abs": 0.2147216796875,
+          "reference_rms": 148.08242797851562
+        },
+        {
+          "call": 3,
+          "rms": 0.005600595381110907,
+          "relative_rms": 3.760962135856971e-05,
+          "max_abs": 0.266357421875,
+          "reference_rms": 148.9138946533203
+        }
+      ]
+    }
+  ]
+}
